@@ -1,0 +1,32 @@
+{
+  "name": "@sktch/api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "build": "tsup",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sktch/shared": "workspace:*",
+    "cors": "2.8.6",
+    "express": "5.3.0",
+    "helmet": "9.0.0",
+    "mongoose": "9.13.6",
+    "pino": "10.4.0",
+    "pino-http": "11.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/supertest": "7.2.1",
+    "supertest": "7.3.2",
+    "tsup": "9.0.0",
+    "tsx": "4.23.16",
+    "vitest": "5.1.2"
+  }
+}

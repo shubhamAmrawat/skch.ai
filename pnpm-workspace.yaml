@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Packages may not run code during install unless they are listed here as true.
+allowBuilds:
+  esbuild: false

@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+/* Colors and type from the approved v2 mockups. Use these names, never raw hex values. */
+@theme {
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-ink: #17171f;
+  --color-quiet: #5c5c69;
+  --color-line: #dedee4;
+  --color-brand: #4a41e0;
+  --color-brand-soft: #eeedfb;
+  --color-sun: #ffd84d;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.dotted {
+  background-color: var(--color-brand-soft);
+  background-image: radial-gradient(#c9c5f3 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
