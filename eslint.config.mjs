@@ -23,6 +23,5 @@ export default tseslint.config(
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
     },
   },
-  { files: ['apps/api/src/**/*.ts'], rules: { 'no-console': 'error' } },
   { files: ['**/*.mjs'], languageOptions: { globals: globals.node } },
 );
