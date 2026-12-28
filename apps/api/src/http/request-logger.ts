@@ -1,12 +1,12 @@
 import { randomUUID } from 'node:crypto';
-import type { RequestHandler } from 'express';
+import type { Request, Response, RequestHandler } from 'express';
 import type { Logger } from 'pino';
 import { pinoHttp } from 'pino-http';
 
 export const REQUEST_ID_HEADER = 'X-Request-Id';
 
 export function requestLogger(logger: Logger): RequestHandler {
-  return pinoHttp({
+  return pinoHttp<Request, Response>({
     logger,
     genReqId: (_req, res) => {
       const id = randomUUID();
@@ -31,8 +31,8 @@ export function requestLogger(logger: Logger): RequestHandler {
       return 'info';
     },
     customSuccessMessage: (req, res, ms) =>
-      `${req.method} ${pathOf(req.url)} ${res.statusCode} ${ms}ms`,
-    customErrorMessage: (req, res) => `${req.method} ${pathOf(req.url)} ${res.statusCode}`,
+      `${req.method} ${pathOf(req.originalUrl)} ${res.statusCode} ${ms}ms`,
+    customErrorMessage: (req, res) => `${req.method} ${pathOf(req.originalUrl)} ${res.statusCode}`,
   });
 }
 

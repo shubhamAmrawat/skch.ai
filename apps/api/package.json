@@ -5,6 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file=.env src/server.ts",
+    "build": "tsup src/server.ts --format esm --target node22 --clean --sourcemap",
+    "start": "node --enable-source-maps --env-file-if-exists=.env dist/server.js",
+    "seed": "tsx --env-file=.env src/db/seed.ts",
+    "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
@@ -20,7 +24,11 @@
   "devDependencies": {
     "@types/cors": "2.8.19",
     "@types/express": "5.0.6",
+    "@types/supertest": "7.2.1",
     "pino-pretty": "13.2.0",
-    "tsx": "4.23.16"
+    "supertest": "7.3.2",
+    "tsup": "9.0.0",
+    "tsx": "4.23.16",
+    "vitest": "5.1.2"
   }
 }
